@@ -15,3 +15,4 @@ class JobPosting(BaseModel):
     source: str = "adzuna"
     redirect_url: str | None = None
     extracted_skills: list[str] = Field(default_factory=list)
+    salary_period: str = "annual"
