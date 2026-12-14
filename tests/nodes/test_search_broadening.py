@@ -65,7 +65,7 @@ def test_route_to_broaden_when_results_are_insufficient(monkeypatch):
     }) == "broaden"
 
 
-def test_route_to_complete_when_results_are_sufficient(monkeypatch):
+def test_route_to_prepare_when_results_are_sufficient(monkeypatch):
     monkeypatch.setattr(
         nodes,
         "get_settings",
@@ -76,4 +76,4 @@ def test_route_to_complete_when_results_are_sufficient(monkeypatch):
         "jobs": list(range(10)),
         "retry_count": 0,
         "status": "jobs_fetched",
-    }) == "complete"
+    }) == "prepare"

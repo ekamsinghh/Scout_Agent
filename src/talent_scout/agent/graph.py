@@ -1,15 +1,39 @@
 
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import Send
 
 from talent_scout.agent.nodes import (
     initialize_node,
     clarification_node,
     fetch_jobs_node,
     broaden_search_node,
+    prepare_batches_node,
+    analyze_batch_node,
+    aggregate_batches_node,
     route_after_fetch,
 )
 from talent_scout.agent.state import ScoutState
+
+
+def dispatch_batch_workers(state: ScoutState):
+    """Fan out one Send task for every batch."""
+
+    batches = state.get("batches", [])
+
+    if not batches:
+        return "empty"
+
+    return [
+        Send(
+            "analyze_batch",
+            {
+                "batch_id": batch_id,
+                "batch_jobs": batch,
+            },
+        )
+        for batch_id, batch in enumerate(batches)
+    ]
 
 
 def build_graph(checkpointer=None):
@@ -20,6 +44,10 @@ def build_graph(checkpointer=None):
     builder.add_node("fetch_jobs", fetch_jobs_node)
     builder.add_node("broaden_search", broaden_search_node)
 
+    builder.add_node("prepare_batches", prepare_batches_node)
+    builder.add_node("analyze_batch", analyze_batch_node)
+    builder.add_node("aggregate_batches", aggregate_batches_node)
+
     builder.add_edge(START, "initialize")
     builder.add_edge("initialize", "clarification")
     builder.add_edge("clarification", "fetch_jobs")
@@ -29,11 +57,24 @@ def build_graph(checkpointer=None):
         route_after_fetch,
         {
             "broaden": "broaden_search",
-            "complete": END,
+            "prepare": "prepare_batches",
         },
     )
 
     builder.add_edge("broaden_search", "fetch_jobs")
+
+    builder.add_conditional_edges(
+        "prepare_batches",
+        dispatch_batch_workers,
+        {
+            "empty": "aggregate_batches",
+        },
+    )
+
+    # LangGraph schedules the Send tasks in parallel.
+    builder.add_edge("analyze_batch", "aggregate_batches")
+
+    builder.add_edge("aggregate_batches", END)
 
     return builder.compile(
         checkpointer=checkpointer or InMemorySaver()

@@ -2,7 +2,12 @@
 import logging
 
 from langgraph.types import interrupt
-
+from talent_scout.analysis.batching import (
+    create_job_batches,
+    validate_batch_coverage,
+)
+from talent_scout.analysis.skills import extract_skills_from_jobs
+from talent_scout.analysis.market import analyze_market
 from talent_scout.agent.state import ScoutState
 from talent_scout.schemas.job import JobPosting
 from talent_scout.schemas.search import JobSearchRequest
@@ -11,6 +16,95 @@ from talent_scout.config.settings import get_settings
 
 logger = logging.getLogger(__name__)
 
+
+def prepare_batches_node(state: ScoutState) -> dict:
+    """Split all unique jobs into batches of at most 200."""
+
+    jobs = state.get("jobs", [])
+    batches = create_job_batches(jobs, batch_size=200)
+
+    return {
+        "batches": batches,
+        "processed_jobs": [],
+        "completed_batch_ids": [],
+        "batch_errors": [],
+        "status": "batches_prepared",
+    }
+
+
+def analyze_batch_node(state: ScoutState) -> dict:
+    """Process one batch. Multiple instances run in parallel."""
+
+    batch_id = state["batch_id"]
+    batch_jobs = state.get("batch_jobs", [])
+
+    try:
+        processed_jobs = extract_skills_from_jobs(batch_jobs)
+
+        return {
+            "processed_jobs": processed_jobs,
+            "completed_batch_ids": [batch_id],
+        }
+
+    except Exception as exc:
+        logger.exception("Batch %s analysis failed", batch_id)
+
+        return {
+            "batch_errors": [
+                {
+                    "batch_id": batch_id,
+                    "error": str(exc),
+                }
+            ],
+        }
+
+
+def aggregate_batches_node(state: ScoutState) -> dict:
+    """Validate batch coverage and calculate overall market analysis."""
+
+    original_jobs = state.get("jobs", [])
+    processed_jobs = state.get("processed_jobs", [])
+    batches = state.get("batches", [])
+
+    expected_batch_ids = list(range(len(batches)))
+    completed_batch_ids = state.get("completed_batch_ids", [])
+    batch_errors = state.get("batch_errors", [])
+
+    # Every batch must finish exactly once.
+    batches_complete = (
+        len(completed_batch_ids) == len(expected_batch_ids)
+        and sorted(completed_batch_ids) == expected_batch_ids
+    )
+
+    # Every original job must be processed exactly once.
+    jobs_complete = validate_batch_coverage(
+        original_jobs,
+        [processed_jobs],
+    )
+
+    if batch_errors or not batches_complete or not jobs_complete:
+        messages = [
+            f"Batch {item['batch_id']} failed: {item['error']}"
+            for item in batch_errors
+        ]
+
+        if not batches_complete:
+            messages.append("One or more batches were not completed exactly once.")
+
+        if not jobs_complete:
+            messages.append("Job processing coverage validation failed.")
+
+        return {
+            "errors": state.get("errors", []) + messages,
+            "status": "analysis_failed",
+        }
+
+    market_analysis = analyze_market(processed_jobs)
+
+    return {
+        "market_analysis": market_analysis,
+        "status": "analysis_complete",
+    }
 
 def initialize_node(state: ScoutState) -> dict:
     return {
@@ -118,7 +212,7 @@ def route_after_fetch(state: ScoutState) -> str:
     ):
         return "broaden"
 
-    return "complete"
+    return "prepare"
 
 def deduplicate_jobs(
     existing_jobs: list[JobPosting],
