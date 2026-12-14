@@ -1,0 +1,15 @@
+{
+  "initial_request": {
+    "role": "Python Developer",
+    "location": "Bengaluru"
+  },
+  "clarification_questions": [],
+  "clarification_answers": {},
+  "final_request": {
+    "role": "Python Developer",
+    "location": "Bengaluru"
+  },
+  "adzuna_country": "in",
+  "status": "completed",
+  "postings_analysed": 50
+}

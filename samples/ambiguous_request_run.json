@@ -1,0 +1,18 @@
+{
+  "initial_request": {
+    "role": "Engineer",
+    "location": ""
+  },
+  "clarification_questions": [
+    "Please provide your target location."
+  ],
+  "clarification_answers": {
+    "location": "Texas"
+  },
+  "final_request": {
+    "role": "Engineer",
+    "location": "Texas"
+  },
+  "adzuna_country": "us",
+  "status": "completed"
+}

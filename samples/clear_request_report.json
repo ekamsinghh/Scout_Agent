@@ -1,0 +1,1156 @@
+{
+  "search_request": {
+    "role": "Python Developer",
+    "location": "Bengaluru",
+    "experience_level": null,
+    "date_posted": "7",
+    "results_per_page": 50
+  },
+  "analysis": {
+    "total_jobs": 50,
+    "unique_companies": 37,
+    "salary_analysis": {
+      "sample_size": 50,
+      "records_with_salary": 19,
+      "salary_disclosure_percentage": 38.0,
+      "minimum": 300000.0,
+      "maximum": 4500000.0,
+      "average": 1973684.21,
+      "median": 2000000.0,
+      "middle_50_minimum": 1475000.0,
+      "middle_50_maximum": 2500000.0,
+      "currency": null
+    },
+    "top_skills": [
+      {
+        "skill": "python",
+        "count": 32,
+        "percentage": 64.0
+      },
+      {
+        "skill": "artificial intelligence",
+        "count": 17,
+        "percentage": 34.0
+      },
+      {
+        "skill": "machine learning",
+        "count": 11,
+        "percentage": 22.0
+      },
+      {
+        "skill": "sql",
+        "count": 7,
+        "percentage": 14.0
+      },
+      {
+        "skill": "react",
+        "count": 4,
+        "percentage": 8.0
+      },
+      {
+        "skill": "aws",
+        "count": 3,
+        "percentage": 6.0
+      },
+      {
+        "skill": "django",
+        "count": 3,
+        "percentage": 6.0
+      },
+      {
+        "skill": "flask",
+        "count": 3,
+        "percentage": 6.0
+      },
+      {
+        "skill": "javascript",
+        "count": 3,
+        "percentage": 6.0
+      },
+      {
+        "skill": "azure",
+        "count": 2,
+        "percentage": 4.0
+      },
+      {
+        "skill": "c++",
+        "count": 2,
+        "percentage": 4.0
+      },
+      {
+        "skill": "fastapi",
+        "count": 2,
+        "percentage": 4.0
+      },
+      {
+        "skill": "go",
+        "count": 2,
+        "percentage": 4.0
+      },
+      {
+        "skill": "java",
+        "count": 2,
+        "percentage": 4.0
+      },
+      {
+        "skill": "linux",
+        "count": 2,
+        "percentage": 4.0
+      },
+      {
+        "skill": "mongodb",
+        "count": 2,
+        "percentage": 4.0
+      },
+      {
+        "skill": "numpy",
+        "count": 2,
+        "percentage": 4.0
+      },
+      {
+        "skill": "pandas",
+        "count": 2,
+        "percentage": 4.0
+      },
+      {
+        "skill": "c#",
+        "count": 1,
+        "percentage": 2.0
+      },
+      {
+        "skill": "docker",
+        "count": 1,
+        "percentage": 2.0
+      }
+    ],
+    "top_employers": [
+      {
+        "company": "VY SYSTEMS PRIVATE LIMITED",
+        "count": 6
+      },
+      {
+        "company": "Bosch Group",
+        "count": 3
+      },
+      {
+        "company": "HyrHub",
+        "count": 2
+      },
+      {
+        "company": "Infosys Limited",
+        "count": 2
+      },
+      {
+        "company": "BSR & Co",
+        "count": 2
+      },
+      {
+        "company": "ThermoFisher Scientific",
+        "count": 2
+      },
+      {
+        "company": "Google",
+        "count": 2
+      },
+      {
+        "company": "Cisco",
+        "count": 2
+      },
+      {
+        "company": "viraaj hr solutions",
+        "count": 1
+      },
+      {
+        "company": "Capace Software Private Limited",
+        "count": 1
+      }
+    ],
+    "demand_summary": "python is the most frequently requested skill, appearing in 32 of 50 job postings (64.0%).",
+    "market_insights": [
+      "The analysis covers 50 job postings.",
+      "The postings represent 37 unique companies.",
+      "Salary information is available for 19 of 50 postings (38.0%).",
+      "Top hiring employers in this sample: VY SYSTEMS PRIVATE LIMITED (6), Bosch Group (3), HyrHub (2).",
+      "20 distinct skills were identified."
+    ]
+  },
+  "jobs": [
+    {
+      "job_id": "5998961193",
+      "title": "Python Developer",
+      "company": "viraaj hr solutions",
+      "location": "Bangalore, Karnataka",
+      "description": "About the Opportunity A fast-growing technology services firm headquartered in India, we partner with enterprises to build scalable, secure, and intelligent software solutions powered by Python. Our team ships mission-critical applications—from automation engines to data pipelines and web services—that drive digital transformation across BFSI, healthcare, and logistics sectors. Role & Responsibilities Design, develop, and maintain high-performance Python applications for backend systems and API…",
+      "salary_min": 2000000.0,
+      "salary_max": 3000000.0,
+      "currency": null,
+      "created": "2026-12-11T09:49:40Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5998961193?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6001244808",
+      "title": "Python developer with AI",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "location": "Bangalore, Karnataka",
+      "description": "Python developer with AI Experience: 5–10 Years Location: Bangalore Job Description: We are looking for experienced AI/ML professionals with strong hands-on experience in Python, Agentic AI, Generative AI and Machine Learning. Candidates should have experience developing AI-driven solutions, RAG applications and LLM integrations. Mandatory Skills: Python SQL Agentic AI Generative AI Automation & RAG LLM Integrations Machine Learning (ML) API Development CI/CD Interview Process: L1 Virtual → L2 …",
+      "salary_min": 400000.0,
+      "salary_max": 2500000.0,
+      "currency": null,
+      "created": "2026-12-12T18:50:46Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6001244808?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "machine learning",
+        "python",
+        "sql"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5999731546",
+      "title": "Senior Python Developer",
+      "company": "Capace Software Private Limited",
+      "location": "Bangalore, Karnataka",
+      "description": "Designation: Python Django Developer Position: Senior Python Developer Job Types: Full-time, Permanent Schedule: Day shift (On-site) Supplemental Pay: Performance bonus, Yearly bonus Ability to commute/relocate: JP Nagar, Bangalore: Reliably commute or willing to relocate with an employer-provided relocation package (Preferred) Experience: Back-end development: 4  years (Required) Job Description: We are looking for a highly skilled Senior Python Django Developer with extensive experience in bu…",
+      "salary_min": 400000.0,
+      "salary_max": 800000.0,
+      "currency": null,
+      "created": "2026-12-11T18:50:43Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5999731546?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "django",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5994548663",
+      "title": "Software Engineer - Python Developer",
+      "company": "HARMAN India",
+      "location": "Bangalore, Karnataka",
+      "description": "Introduction: A Career at HARMAN Automotive We’re a global, multi-disciplinary team that’s putting the innovative power of technology to work and transforming tomorrow. At HARMAN Automotive, we give you the keys to fast-track your career. Engineer innovative systems and integrated technology platforms that enhance the driving experience. Combine ingenuity, in-depth research, and a spirit of collaboration with design and engineering excellence. Advance in-vehicle infotainment, connectivity, safe…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-08T18:22:14Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5994548663?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6001244689",
+      "title": "PYTHON DEVELOPER â AI/ML & AGENTIC AI",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "location": "Bangalore, Karnataka",
+      "description": " WE ARE HIRING | PYTHON DEVELOPER – AI/ML & AGENTIC AI  Location: Bangalore  Experience: 5 Years ⏳ Notice Period: Immediate Joiners / Maximum 15 Days  Employment Type: Full-Time  Required Skills: Strong hands-on experience in Python. Experience in SQL and database management. Knowledge of Agentic AI and Generative AI. Experience with RAG (Retrieval-Augmented Generation) and Automation. Hands-on experience with LLM integrations. Knowledge of Machine Learning (ML). Experience in API development a…",
+      "salary_min": 500000.0,
+      "salary_max": 2000000.0,
+      "currency": null,
+      "created": "2026-12-12T18:50:45Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6001244689?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "machine learning",
+        "python",
+        "sql"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6003041383",
+      "title": "Sr. Developer - Python",
+      "company": "Bosch Group",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description Discuss detailed requirements and technical needs for the solution.Design and develop components for a full stack python based enterprise solution consisting of frontend, backend and data pipeline components.Implementation of the components based on the designs. Support unit and functional testing of these components.Defect analysis/fix, problem resolution and provide critical support for easy rollout of solution to multiple projects.Technical skills: Python, MongoDB, REST, Micr…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-14T07:24:09Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6003041383?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "mongodb",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5998937963",
+      "title": "Engineer, Application Development(Python)",
+      "company": "Colt Technology Services",
+      "location": "Bangalore, Karnataka",
+      "description": "Engineer, RPA Development Job ID - 37104 Job Location - Gurgaon/Bangalore Function - DIO Work Mode - Hybrid Job Type - Permanent Why we need this role Experienced software engineer providing specialist expertise, provides day-to-day oversight to junior team members What you will do Develop, maintain, and debug automation scripts and workflows using Python and related tools. Design and implement APIs using Flask for seamless integration with applications. Write, optimize, and manage SQL queries,…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-11T09:28:46Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5998937963?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "flask",
+        "python",
+        "sql"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5995403628",
+      "title": "Python Full Stack Developer – Network & Telecom Domain",
+      "company": "Neev Pvt Ltd",
+      "location": "Bangalore, Karnataka",
+      "description": "Python Full Stack Developer – Network & Telecom Domain Location Bangalore (Onsite) Experience 7 Years Mandatory Skills Backend – Python · 7 years of strong experience in Python (Python 3.x). · Expertise in Django, Flask, and FastAPI frameworks. · Experience in RESTful API design and development and Microservices architecture. · Experience with Celery, Asyncio, and multithreading. · Knowledge of network automation using Netmiko, NAPALM, Paramiko, and Ansible. · Experience working with SNMP, NETC…",
+      "salary_min": 2000000.0,
+      "salary_max": 2200000.0,
+      "currency": null,
+      "created": "2026-12-09T09:43:52Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5995403628?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "django",
+        "fastapi",
+        "flask",
+        "python",
+        "rest api"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5994571600",
+      "title": "Backend Developer III (Python / Go)",
+      "company": "HyrHub",
+      "location": "Bangalore, Karnataka",
+      "description": "Primary Skills: Python / Golang, RESTful APIs, Docker, Kubernetes, Linux ﻿Core Responsibilities: Design & Development : Architect and implement scalable backend services and APIs using Python or Golang, ensuring high performance, resilience, and extensibility. System Ownership : Take end-to-end ownership of critical modules, from design and development to deployment and support. Technical Leadership : Conduct design and code reviews, enforce best practices, and mentor junior engineers to raise …",
+      "salary_min": 1200000.0,
+      "salary_max": 1800000.0,
+      "currency": null,
+      "created": "2026-12-08T18:42:34Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5994571600?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "docker",
+        "go",
+        "kubernetes",
+        "linux",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6002564377",
+      "title": "Python & React Full Stack Developer",
+      "company": "Srijan Technologies",
+      "location": "Bangalore, Karnataka",
+      "description": "About US:- We turn customer challenges into growth opportunities. Material is a global strategy partner to the world’s most recognizable brands and innovative companies. Our people around the globe thrive by helping organizations design and deliver rewarding customer experiences. We use deep human insights, design innovation and data to create experiences powered by modern technology. Our approaches speed engagement and growth for the companies we work with and transform relationships between b…",
+      "salary_min": 1500000.0,
+      "salary_max": 3000000.0,
+      "currency": null,
+      "created": "2026-12-13T18:50:51Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6002564377?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "python",
+        "react"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6003041426",
+      "title": "Backend Developer (FastAPI, Python, AWS, MongoDB)",
+      "company": "Bosch Group",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description Job description :Design, develop, document, and maintain robust RESTful backend APIs and services using Python and FastAPI.Develop efficient and optimised database operations, encryption of personal data using MongoDB ODM/ORM libraries such as Motor, Beanie, or MongoEngine.Hands-on experience integrating Python applications with AWS cloud services, including S3, SQS, SNS, Lambda,valkey and API Gateway.Identify, analyze, and fix application security vulnerabilities and code quali…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-14T07:24:09Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6003041426?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "aws",
+        "fastapi",
+        "mongodb",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5996912898",
+      "title": ".Net FullStack Developer",
+      "company": "Arohana Tech Solutions Private Limited",
+      "location": "Bangalore, Karnataka",
+      "description": "About the Role We are looking for an experienced Full Stack Developer with strong hands-on expertise in .NET, React.js and Python. The candidate should have experience developing scalable web applications, building backend services and creating responsive frontend interfaces. Key Responsibilities Design, develop and maintain applications using C# and .NET Core. Develop interactive and responsive user interfaces using React.js. Build backend services and application logic using Python. Develop a…",
+      "salary_min": 2500000.0,
+      "salary_max": 2800000.0,
+      "currency": null,
+      "created": "2026-12-10T09:52:30Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5996912898?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "c#",
+        "javascript",
+        "python",
+        "react"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6002564268",
+      "title": "Python with SQL",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description – Python Developer Experience: 6–8 Years Job Description: We are looking for a strong Python Developer with excellent SQL knowledge and hands-on experience in backend application development. Responsibilities: Develop and maintain backend applications using Python. Build and integrate REST APIs using Django and Flask. Write complex SQL queries and optimize database performance. Debug, troubleshoot and improve application performance. Mandatory Skills: Python, SQL, Django, Flask,…",
+      "salary_min": 300000.0,
+      "salary_max": 2400000.0,
+      "currency": null,
+      "created": "2026-12-13T18:50:50Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6002564268?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "django",
+        "flask",
+        "python",
+        "sql"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6000607394",
+      "title": "Senior Technical Architect",
+      "company": "Infosys Limited",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description: We are seeking a Senior Technical Architect focused on Agentic AI to lead the architecture design and development of intelligent capabilities for the team s Infrastructure as Code Infrastructure Automation and Hybrid Cloud Management platform The role will participate in the architectural design and evolution of the platform and will own the technical design of AI agents orchestration workflows retrieval solutions prompt strategies model integrations and reusable AI platform se…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-12T09:54:57Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6000607394?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5996026966",
+      "title": "Python with Ai/Ml/Agenti Ai",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "location": "Bangalore, Karnataka",
+      "description": " WE ARE HIRING | LEAD PYTHON DEVELOPER – AI/ML & AGENTIC AI  Location: Bangalore  Employment Type: Full-Time ‍ Experience: 12 Years ⏳ Notice Period: Immediate Joiners / 15 Days Preferred  Mode of Interview: L1 & L2  Required Technical Skills: Strong expertise in Python Programming (Must Have). Hands-on experience in Agentic AI development. Strong knowledge of Generative AI (Gen AI). Experience in AI/ML development and implementation. Experience building Agentic AI applications and solutions. St…",
+      "salary_min": 500000.0,
+      "salary_max": 3000000.0,
+      "currency": null,
+      "created": "2026-12-09T18:48:51Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5996026966?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "machine learning",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6002609905",
+      "title": "Sr. QA (Selenium & Python) - Immediate Joiners Only",
+      "company": "Soais- Ardent ERP",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description Role: Senior QA Automation Engineer Experience: 8–10 Years Primary Skills: Selenium WebDriver, Python, PyTest Job Type: Full-Time Job Summary We are looking for an experienced Senior QA Automation Engineer with 8–10 years of experience in software testing, specializing in Selenium WebDriver and Python-based automation frameworks. The ideal candidate should have strong experience in designing, developing, and maintaining automation test scripts, building scalable automation frame…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-13T19:23:51Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6002609905?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5999174210",
+      "title": "Staff Software Development Engineer - Golang/Python  Networking",
+      "company": "Zscaler",
+      "location": "Bangalore, Karnataka",
+      "description": "Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 200 public data centers globally and thousands of private sites at the edge, the SASE-based Zero Trust Exchange is the world's largest in-line cloud security platform. We believe t…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-11T12:48:09Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5999174210?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "go",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5999172717",
+      "title": "Forward Deployment Engineer",
+      "company": "Insight Global",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description Insight Global is searching for a Forward Deployment Engineer for one of their large investment banking customers. This person will join the Global Cyber and Defense Intelligence team to help develop agents and orchestrated workflows. This engineer will use python to develop automation with a team of 10 global employees. This position is 5 days onsite, Monday-Friday. Skills and Requirements Strong Python development: 5 years building production-grade software in Python, includin…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-11T12:46:05Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5999172717?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5996252527",
+      "title": "Digital Finance - AI Full Stack - Manager",
+      "company": "BSR & Co",
+      "location": "Bangalore, Karnataka",
+      "description": "Description Operational: • •Lead the team Using Python, SQL, and applied AI/ML techniques to analyze finance datasets, build predictive insights, and generate reports that improve client finance operations. • Configure systems and develop finance solutions that combine automation with machine-learning models to improve data quality, exception detection, and operational efficiency. Functional: • • Design Python-based automation and AI/ML pipelines for finance use cases using Pandas, NumPy, and s…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-09T22:13:59Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5996252527?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "machine learning",
+        "numpy",
+        "pandas",
+        "python",
+        "sql"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5998116463",
+      "title": "Digital Finance CoE - Technical Executive",
+      "company": "BSR & Co",
+      "location": "Bangalore, Karnataka",
+      "description": "Description Operational: • • Use Python, SQL, and applied AI/ML techniques to analyze finance datasets, build predictive insights, and generate reports that improve client finance operations. • Configure systems and develop finance solutions that combine automation with machine-learning models to improve data quality, exception detection, and operational efficiency. Functional: • • Design Python-based automation and AI/ML pipelines for finance use cases using Pandas, NumPy, and scikit-learn for…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-10T22:20:54Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5998116463?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "machine learning",
+        "numpy",
+        "pandas",
+        "python",
+        "sql"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5993599092",
+      "title": "PRTM FullStack Developer - Enovia",
+      "company": "GeekSoft Consulting",
+      "location": "Richmond Town, Bangalore",
+      "description": "Help design, build and continuously improve the clients online platform. Research, suggest and implement new technology solutions following best practices/standards. Take responsibility for the resiliency and availability of different products. Be a productive member of the team. Requirements Strong hands-on experience in Java Full Stack development, particularly Java 8, React.js, and JavaScript. Must have hands-on experience in ENOVIA. Experienced PRTM Full Stack Developer with 5 years of rele…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-08T00:54:14Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5993599092?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "java",
+        "javascript",
+        "react"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5999697968",
+      "title": "Senior Software Engineer",
+      "company": "HyrHub",
+      "location": "Bangalore, Karnataka",
+      "description": "Key Responsibilities • Design and develop scalable web applications using React.js and Python. • Build reusable front-end components, backend services, and REST APIs. • Develop SharePoint solutions using SPFx, including web parts, extensions, and integrations. • Build or extend enterprise solutions using Microsoft Copilot / Copilot Studio. • Develop business solutions using Power Apps and Power Automate. • Translate business requirements into technical designs and implementation plans. • Lead a…",
+      "salary_min": 1800000.0,
+      "salary_max": 2000000.0,
+      "currency": null,
+      "created": "2026-12-11T18:43:33Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5999697968?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "javascript",
+        "python",
+        "react"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5993596813",
+      "title": "Senior AI & Agentic Systems Engineer_Hyberabad/Bangalore/Pune_Hybrid",
+      "company": "Trigent Software Private Limited",
+      "location": "Richmond Town, Bangalore",
+      "description": "1. AI / LLM Engineering Design and build enterprise-grade LLM and Agentic AI solutions. Develop: RAG (Retrieval-Augmented Generation) Tool / Function Calling Multi-Agent Systems MCP Servers & MCP Integrations Prompt & Context Engineering Safe-by-Design Guardrails Translate high-level architectures into detailed low-level designs. Integrate with enterprise AI platforms, tools and knowledge ecosystems. Working knowledge of fine-tuning and evaluation of open-source models. 2. Software Engineering …",
+      "salary_min": 2400000.0,
+      "salary_max": 2600000.0,
+      "currency": null,
+      "created": "2026-12-08T00:28:57Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5993596813?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5996260435",
+      "title": "DataOps / MLOps Engineer II",
+      "company": "Sigmoid",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description – DataOps / MLOps Engineer 2 (MLOps / LLMOps) About Sigmoid Sigmoid empowers enterprises to make smarter, data-driven decisions by combining advanced data engineering with AI consulting. We work with leading organizations across CPG-retail, BFSI, life sciences, manufacturing, and other industries to solve complex business challenges through data, analytics, and AI. Role Overview We are looking for a skilled DataOps / MLOps Engineer with 4–5 years of experience in building, deplo…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-09T22:20:26Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5996260435?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5996916470",
+      "title": "Azure, databricks, Pyspark, Python",
+      "company": "Infosys Limited",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description: We are looking for an experienced Azure Databricks PySpark Python Developer with 6 11 years of experience in designing developing and optimizing large scale data engineering solutions The ideal candidate should have strong expertise in Azure cloud services Databricks PySpark and Python with hands on experience building scalable ETL ELT pipelines and modern data platforms Key Responsibilities: Design develop and maintain scalable data pipelines using Azure Databricks and PySpark…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-10T09:53:14Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5996916470?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "azure",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5996916368",
+      "title": "Gen AI Engineer",
+      "company": "Artech Infosystems Private Limited",
+      "location": "Bangalore, Karnataka",
+      "description": "We are looking for an experienced GenAI Engineer with strong expertise in Generative AI, Python, and Prompt Engineering to design and develop next-generation AI-powered solutions. The ideal candidate should have hands-on experience building enterprise-grade GenAI applications, implementing RAG frameworks, working with Large Language Models (LLMs), and integrating AI services into business applications. Required Skills 3years of overall experience in software development. Strong hands-on experie…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-10T09:53:13Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5996916368?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5994786835",
+      "title": "Senior Automation & Application Engineer",
+      "company": "State Street",
+      "location": "Bangalore, Karnataka",
+      "description": "Position Summary We are seeking a hands-on Senior Automation & Application Engineer with 5–6 years of experience developing and supporting enterprise automation and applications. The ideal candidate will have strong expertise in Ansible, Linux/Unix, Bash/KornShell, Python, Java, and AWS , along with solid troubleshooting and production-support experience. Key Responsibilities Develop and maintain Ansible playbooks, roles, and reusable automation for deployments, configuration, and operational a…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-08T22:09:54Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5994786835?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "aws",
+        "java",
+        "linux",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6001244707",
+      "title": "Python With Ai ml",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description: Engineer – Python, Agentic AI & AI/ML Experience: 5  Years Role: Principal Engineer Location: Bangalore Core Skills: Python | Agentic AI | Generative AI | AI/ML | Testing & Automation Role Summary We are seeking an experienced Lead Engineer – Python, Agentic AI & AI/ML software development, programming, automation, and testing experience . The candidate will design, develop, test, and operationalize enterprise-grade AI solutions, including Agentic AI, multi-agent workflows, RAG…",
+      "salary_min": 500000.0,
+      "salary_max": 2500000.0,
+      "currency": null,
+      "created": "2026-12-12T18:50:46Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6001244707?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "machine learning",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6001244794",
+      "title": "Enterprise AI LEAD",
+      "company": "Nasugroupcom",
+      "location": "Bangalore, Karnataka",
+      "description": "Naugroup is hiring for ENTERPRISE AI LEAD Key Responsibilities Design, develop and deploy AI/ML solutions using Python. Build LLM-powered applications using models such as GPT, Llama or similar. Develop and implement RAG pipelines, including document processing, chunking, embeddings, vector databases and retrieval. Work with frameworks such as LangChain or LangGraph. Integrate LLMs with APIs, databases and enterprise applications. Implement prompt engineering, context management and response ev…",
+      "salary_min": 2000000.0,
+      "salary_max": 2500000.0,
+      "currency": null,
+      "created": "2026-12-12T18:50:46Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6001244794?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "machine learning",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6002499717",
+      "title": "Senior C++ Engineer (PON)",
+      "company": "Harmonic",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description Senior C++ Engineer (PON) Harmonic is the worldwide leader in virtualized broadband solutions, shaping the next generation of multigigabit connectivity. We revolutionized broadband networking via the industry’s first virtualized broadband solution, enabling broadband operators to deploy gigabit internet service more flexibly to consumers’ homes and mobile devices. Learn more at www.harmonicinc.com . Role Description We are looking for a Senior C++ Engineer to join our team You w…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-13T18:23:12Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6002499717?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "c++"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6002068576",
+      "title": "AI / Gen AI / Agentic AI Engineer (Immediate Joiner)",
+      "company": "ascendion",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Summary We are looking for an experienced AI/GenAI Engineer with strong expertise in AI Agent Development, LangGraph, LangChain, Python Automation, and Dashboard Development . The ideal candidate should have hands-on experience building AI-driven solutions to automate product support operations, improve incident resolution, and enhance operational efficiency. Key Responsibilities Design, develop, and deploy AI Agents using LangGraph, LangChain, and Generative AI frameworks . Build Python-ba…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-13T09:48:56Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6002068576?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6002221089",
+      "title": "Data Specialist III",
+      "company": "ThermoFisher Scientific",
+      "location": "Bangalore, Karnataka",
+      "description": "Work Schedule Standard (Mon-Fri) Environmental Conditions Office Job Description As part of the Thermo Fisher Scientific team, you'll discover meaningful work that makes a positive impact on a global scale. Join our colleagues in bringing our Mission to life every single day to enable our customers to make the world healthier, cleaner and safer. We provide our global teams with the resources needed to achieve individual career goals while helping to take science a step beyond by developing solu…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-13T12:49:03Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6002221089?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5998252628",
+      "title": "Data Engineer and ML Engineer",
+      "company": "Arminus",
+      "location": "Richmond Town, Bangalore",
+      "description": "Key Responsibilities Design, develop, and maintain robust ETL/ELT data pipelines . Build ingestion and transformation workflows using Python and SQL . Develop and maintain curated datasets for applications, analytics, and AI retrieval . Implement data validation, reconciliation, and data quality checks . Build reliable pipelines with safe retry, rerun, and error-handling mechanisms . Manage metadata, data lineage, and traceability across data pipelines. Work with AWS S3 and cloud-based data pro…",
+      "salary_min": 2800000.0,
+      "salary_max": 3000000.0,
+      "currency": null,
+      "created": "2026-12-11T00:31:35Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5998252628?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "aws",
+        "machine learning",
+        "python",
+        "sql"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5996260240",
+      "title": "Senior Silicon Validation Engineer, Google Cloud",
+      "company": "Google",
+      "location": "Bangalore, Karnataka",
+      "description": "info_outline X In most instances, this position requires in-person interviews as part of the hiring process. Minimum qualifications: Bachelor's degree in Electrical Engineering, Computer Engineering, Computer Science, or a related field, or equivalent practical experience. 8 years of experience with experience with functional tests for silicon validation (e.g., C, C++ or Python) or developing embedded software. Experience in silicon bring-up, functional validation, characterizing, and qualifyin…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-09T22:20:15Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5996260240?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "c++",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6001431546",
+      "title": "Senior Software Engineer I",
+      "company": "HCLTech",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description Job Description: Development Lead Network & Infrastructure ObservabilityAbout the RoleWe are looking for a Development Lead to own the engineering of a core module within our observability platform, focused on discovery, monitoring, and performance management of networking devices and infrastructure (routers, switches, firewalls, load balancers, wireless controllers, and related network/IoT endpoints). This is a hands-on technical leadership role: you will design and build high-…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-12T22:12:19Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6001431546?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5998151300",
+      "title": "R&D Senior Software Engineer",
+      "company": "ABB",
+      "location": "Bangalore, Karnataka",
+      "description": "At ABB, we help industries run leaner and cleaner—and every person here makes that happen. You’ll be empowered to lead, supported to grow, and proud of the impact we create together. Join us and help run what runs the world. This Position reports to: Chapter Lead Your role and responsibilities: In this role, you will have the opportunity to contribute significantly to effective project results in technology, software, product, and/or solution development, as well as associated Intellectual Prop…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-10T22:33:00Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5998151300?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6003674260",
+      "title": "Software Apps Technical Lead Engineer",
+      "company": "Lam Research",
+      "location": "Bangalore, Karnataka",
+      "description": "About LIDAS LIDAS (Lam India Data Analytics and Sciences) team is responsible to provide best-in-class analytics solutions that help improve business decisions in Global Operations and other business sub-functions across Lam. This Organization, a “Center of Excellence” (CoE), consists of a high-performing team of experts who collaborate cross-functionally and provide analytics solutions to various business functions to suit their business needs. This team strives to improve the productivity & e…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-14T18:23:24Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6003674260?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5997875052",
+      "title": "DevOps Engineer",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "location": "Bangalore, Karnataka",
+      "description": "Interested Candidates Email: pavithra.e @vysystems. com Phone: 8 9 2 5 8 0 2 4 5 7 Job Title: DevOps Engineer Location: Bangalore / Hyderabad Experience: 8 Years Budget: Up to ₹20 LPA Employment Type: Full-Time Hiring: Immediate Job Description We are looking for an experienced DevOps Engineer with hands-on expertise in CI/CD automation, GitHub Actions, Harness, Python, Google Cloud Platform, and Terraform. Mandatory Skills DevOps Engineering GitHub Actions CI/CD Pipeline Harness Python Scripti…",
+      "salary_min": 400000.0,
+      "salary_max": 1500000.0,
+      "currency": null,
+      "created": "2026-12-10T18:48:55Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5997875052?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "gcp",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6001461608",
+      "title": "Data Analyst",
+      "company": "Cisco",
+      "location": "Bangalore, Karnataka",
+      "description": "The application window is expected to close on: 12/16/2026&xa;&xa;Job posting may be removed earlier if the position is filled or if a sufficient number of applications are received.&xa; Job posting may be removed earlier if the position is filled or if a sufficient number of applications are received. Meet the Team The Global Process and Business Intelligence group is a core component of the Product Operations Central team, providing a centralized hub of multi-disciplinary expertise that stren…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-12T22:34:04Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6001461608?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5995666747",
+      "title": "Senior Silicon Validation Engineer, Google Cloud",
+      "company": "Google",
+      "location": "Bangalore, Karnataka",
+      "description": "Senior Silicon Validation Engineer, Google Cloud Share Senior Silicon Validation Engineer, Google Cloud _corporate_fare_ Google _place_ Bengaluru, Karnataka, India Mid Experience driving progress, solving problems, and mentoring more junior team members; deeper expertise and applied knowledge within relevant area. Share Senior Silicon Validation Engineer, Google Cloud _info_outline_ XIn most instances, this position requires in-person interviews as part of the hiring process. Minimum qualificat…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-09T12:44:28Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5995666747?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6002218969",
+      "title": "Data Analyst",
+      "company": "Cisco",
+      "location": "Bangalore, Karnataka",
+      "description": "The application window is expected to close on: 12/16/2026 Job posting may be removed earlier if the position is filled or if a sufficient number of applications are received. _Job posting may be removed earlier if the position is filled or if a sufficient number of applications are received._ Meet the Team The Global Process and Business Intelligence group is a core component of the Product Operations Central team, providing a centralized hub of multi-disciplinary expertise that strengthens th…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-13T12:45:28Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6002218969?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5994548913",
+      "title": "Senior Data Engineer",
+      "company": "Proximity Works",
+      "location": "Bangalore, Karnataka",
+      "description": "We are looking for Senior Data Engineers to join our Data Platform team and build scalable, high-performance data platforms that power data processing, analytics, and downstream applications. The ideal candidate will have strong experience in distributed data processing, ETL pipelines, and Big Data technologies, with hands-on expertise in Apache Spark and Python Scala. You will be responsible for designing, developing, and optimizing large-scale data pipelines while collaborating closely with c…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-08T18:22:16Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5994548913?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5996267425",
+      "title": "RV-P1-AI Engineer",
+      "company": "Atlas Systems",
+      "location": "J P Nagar, Bangalore",
+      "description": "About Us: Atlas Systems Inc. is a Software Solutions company headquartered in East Brunswick, NJ. Incorporated in 2003, Atlas provides comprehensive range of solutions in the area of GRC, Technology, Procurement, Healthcare Provider and Oracle to customers across the globe. Combining our unparalleled experience of over a decade in the software industry and global reach, we have grown with extensive capabilities across industry verticals. For more information, please visit our website https://ww…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-09T22:27:04Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5996267425?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5997847389",
+      "title": "AI Automation Engineer",
+      "company": "Nomiso",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Overview We are looking for an AI Automation Engineer to design, develop, and deploy AI-powered applications and intelligent automation solutions using Large Language Models (LLMs) and agentic AI technologies. The role will primarily focus on developing AI-driven Software Testing Life Cycle (STLC) solutions and intelligent engineering agents to automate testing workflows, improve engineering productivity, enhance software quality, and accelerate validation cycles. The ideal candidate should…",
+      "salary_min": 2500000.0,
+      "salary_max": 4500000.0,
+      "currency": null,
+      "created": "2026-12-10T18:43:20Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5997847389?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6000816398",
+      "title": "Engineer III - Software Test",
+      "company": "ThermoFisher Scientific",
+      "location": "Bangalore, Karnataka",
+      "description": "Work Schedule Standard (Mon-Fri) Environmental Conditions Office Job Description As part of the Thermo Fisher Scientific team, you'll discover meaningful work that makes a positive impact on a global scale. Join our colleagues in bringing our Mission to life every day by enabling our customers to make the world healthier, cleaner and safer. Position Summary We are seeking an Engineer III - Software Development Engineer in Test (SDET) with strong hands-on experience in Python, Playwright, and py…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-12T12:47:48Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6000816398?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5994593650",
+      "title": "Azure Data Scientist (Azure Machine Learning | Azure Databricks)",
+      "company": "NeoGenCode Technologies Pvt Ltd",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Title : Azure Data Scientist (Azure Machine Learning | Azure Databricks) Experience : 5 Years Job Location : EcoWorld, Bengaluru Open Positions : 2 Employment Type : Full-Time Work Mode : Hybrid – 4 Days Work From Office (Tuesday to Friday) Shift Timings : 01:30 PM to 10:30 PM Role Overview : We are looking for an experienced Data Scientist with strong expertise in Python, Machine Learning, Generative AI, Azure Machine Learning, and Azure Databricks. The ideal candidate should have hands-on…",
+      "salary_min": 2000000.0,
+      "salary_max": 3200000.0,
+      "currency": null,
+      "created": "2026-12-08T18:48:18Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5994593650?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "azure",
+        "machine learning",
+        "python"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6002728538",
+      "title": "Software Engr II",
+      "company": "Honeywell Aerospace",
+      "location": "Bangalore, Karnataka",
+      "description": "Description About us: Join a company that's reintroducing itself to the aviation community we've helped advance for more than a century. At Honeywell Aerospace (NASDAQ: HONA), we're launching as an independent, publicly traded aerospace and defense company built on a legacy of operational excellence and mission-focused execution. Our new brand identity pairs that heritage with real momentum, as we build technology that helps pilots navigate with confidence, aircraft operate more efficiently, an…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-13T22:30:55Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6002728538?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5998140537",
+      "title": "Engineer",
+      "company": "Tejas Networks",
+      "location": "Bangalore, Karnataka",
+      "description": "Description Product Engineering team is responsible for Platform and software validation for the entire product portfolio. They will develop automation Framework for the entire product portfolio. Team will develop and deliver customer documentation and training solutions. Compliance with technical certifications such as TL9000 and TSEC is essential for ensuring industry standards and regulatory requirements are met. Team works closely with PLM, HW and SW architects, sales and customer account t…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-10T22:28:54Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5998140537?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "6003041425",
+      "title": "Machine Learning Engineer",
+      "company": "Bosch Group",
+      "location": "Bangalore, Karnataka",
+      "description": "Job Description Job Description: Machine Learning Engineer – Video Analytics & Cloud ML PipelinesExperience: 3–4 YearsJob Type: Full-TimeDomain: AI/ML, Computer Vision, Automotive Safety, Video AnalyticsJob OverviewWe are looking for a skilled Machine Learning Engineer with 3–4 years of experience in computer vision, video analytics, and cloud-based machine learning pipelines. The candidate will be responsible for developing, training, evaluating, optimizing, and deploying ML models for video-b…",
+      "salary_min": null,
+      "salary_max": null,
+      "currency": null,
+      "created": "2026-12-14T07:24:09Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/6003041425?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "artificial intelligence",
+        "machine learning"
+      ],
+      "salary_period": "annual"
+    },
+    {
+      "job_id": "5999697963",
+      "title": "Data Scientist",
+      "company": "Cutshort Lightning",
+      "location": "Bangalore, Karnataka",
+      "description": "This is a client onsite role. This is a full-time, on-site role for a Data Scientist (Machine Learning & Production Systems) based in Bangalore. You will be responsible for designing, developing, deploying, and monitoring machine learning systems that directly impact procurement, operations, and enterprise decision-making. The role involves working across the full lifecycle — from data pipelines and modeling to production deployment, orchestration, monitoring, and business adoption. You will an…",
+      "salary_min": 1000000.0,
+      "salary_max": 3000000.0,
+      "currency": null,
+      "created": "2026-12-11T18:43:33Z",
+      "source": "adzuna",
+      "redirect_url": "https://www.adzuna.in/details/5999697963?utm_medium=api&utm_source=38dc57cc",
+      "extracted_skills": [
+        "machine learning"
+      ],
+      "salary_period": "annual"
+    }
+  ],
+  "generated_at": "2026-12-14T15:06:07.681163+00:00",
+  "summary": "Analysed 50 postings for Python Developer in Bengaluru, representing 37 unique employers. python is the most frequently requested skill, appearing in 32 of 50 job postings (64.0%).",
+  "insights": [
+    {
+      "finding": "Analysed 50 job postings from 37 unique employers.",
+      "confidence": "High",
+      "evidence_count": 50,
+      "rationale": "Supported by at least 20 job postings."
+    },
+    {
+      "finding": "python appears in 32 postings (64.0% of the sample).",
+      "confidence": "High",
+      "evidence_count": 32,
+      "rationale": "Supported by at least 20 job postings."
+    },
+    {
+      "finding": "artificial intelligence appears in 17 postings (34.0% of the sample).",
+      "confidence": "Medium",
+      "evidence_count": 17,
+      "rationale": "Supported by 5–19 job postings."
+    },
+    {
+      "finding": "machine learning appears in 11 postings (22.0% of the sample).",
+      "confidence": "Medium",
+      "evidence_count": 11,
+      "rationale": "Supported by 5–19 job postings."
+    },
+    {
+      "finding": "sql appears in 7 postings (14.0% of the sample).",
+      "confidence": "Medium",
+      "evidence_count": 7,
+      "rationale": "Supported by 5–19 job postings."
+    },
+    {
+      "finding": "react appears in 4 postings (8.0% of the sample).",
+      "confidence": "Low",
+      "evidence_count": 4,
+      "rationale": "Fewer than 5 job postings support this finding."
+    },
+    {
+      "finding": "Salary was disclosed in 19 of 50 postings (38.0%).",
+      "confidence": "Medium",
+      "evidence_count": 19,
+      "rationale": "Supported by 5–19 job postings."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Python Developer",
+    "salary_band": "Insufficient comparable salary data; validate compensation with additional market sources.",
+    "top_skills_for_job_description": [
+      "python",
+      "artificial intelligence",
+      "machine learning",
+      "sql",
+      "react",
+      "aws",
+      "django",
+      "flask",
+      "javascript",
+      "azure"
+    ]
+  },
+  "hiring_outlook": {
+    "classification": "Favourable",
+    "reason": "The sample spans 37 employers, with no single employer contributing 30% or more of postings. This is a sample-distribution indicator, not a measure of available talent."
+  },
+  "run_notes": {
+    "questions_asked": [
+      "Please provide your target role."
+    ],
+    "clarification_answers": {
+      "role": "Python Developer"
+    },
+    "postings_analysed": 50,
+    "assumptions": [
+      "Confidence thresholds: High >=20, Medium 5–19, Low <5 supporting postings.",
+      "Salary recommendations use annualized salary midpoint estimates.",
+      "Hiring outlook is a heuristic based on retrieved posting volume and employer concentration, not a direct measure of talent supply."
+    ]
+  }
+}

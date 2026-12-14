@@ -200,7 +200,8 @@ def clarification_node(state: ScoutState) -> dict:
     location = state.get("location")
 
     missing_fields = []
-
+    questions_asked = []
+    clarification_answers = {}
     if not role or not role.strip():
         missing_fields.append("role")
 
@@ -213,7 +214,7 @@ def clarification_node(state: ScoutState) -> dict:
             if len(missing_fields) == 2
             else f"Please provide your target {missing_fields[0]}."
         )
-
+        questions_asked.append(question)
         answer = interrupt(
             {
                 "type": "clarification",
@@ -227,7 +228,9 @@ def clarification_node(state: ScoutState) -> dict:
 
         role = answer.get("role", role)
         location = answer.get("location", location)
-
+        clarification_answers = {
+            key: str(answer[key]) for key in ("role", "location") if key in answer
+        }
     request = JobSearchRequest(
         role=role,
         location=location,
@@ -242,6 +245,8 @@ def clarification_node(state: ScoutState) -> dict:
         "request": request,
         "status": "ready",
         "clarification_question": "",
+        "questions_asked": questions_asked,
+        "clarification_answers": clarification_answers,
     }
 
 
@@ -365,6 +370,8 @@ def generate_report_node(state: ScoutState) -> dict:
             request=request,
             jobs=jobs,
             analysis=analysis,
+            questions_asked=state.get("questions_asked", []),
+            clarification_answers=state.get("clarification_answers", {}),
         )
 
         return {

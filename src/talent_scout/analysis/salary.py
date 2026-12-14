@@ -25,8 +25,23 @@ def normalize_annual_salary(
     return amount * ANNUAL_MULTIPLIERS[normalized_period]
 
 
+def _percentile(values: list[float], percentile: float) -> float:
+    """Calculate a linearly interpolated percentile."""
+    ordered = sorted(values)
+
+    if len(ordered) == 1:
+        return ordered[0]
+
+    position = (len(ordered) - 1) * percentile
+    lower_index = int(position)
+    upper_index = min(lower_index + 1, len(ordered) - 1)
+    fraction = position - lower_index
+
+    return ordered[lower_index] + (ordered[upper_index] - ordered[lower_index]) * fraction
+
+
 def analyze_salary(jobs: list[JobPosting]) -> SalaryAnalysis:
-    """Calculate annual salary statistics from job postings."""
+    """Calculate annual salary statistics from valid job postings."""
 
     salary_records = []
 
@@ -45,23 +60,28 @@ def analyze_salary(jobs: list[JobPosting]) -> SalaryAnalysis:
         except ValueError:
             continue
 
-        values = [v for v in (annual_low, annual_high) if v is not None]
+        values = [value for value in (annual_low, annual_high) if value is not None]
 
-        if any(v < 0 for v in values):
+        if any(value < 0 for value in values):
+            continue
+
+        if annual_low is not None and annual_high is not None and annual_low > annual_high:
             continue
 
         salary_records.append(
             {
                 "values": values,
                 "midpoint": sum(values) / len(values),
-                "currency": job.currency,
+                "currency": (job.currency or "").upper() or None,
             }
         )
 
     if not salary_records:
-        return SalaryAnalysis(sample_size=len(jobs))
+        return SalaryAnalysis(
+            sample_size=len(jobs),
+            salary_disclosure_percentage=0.0,
+        )
 
-    # Avoid combining salaries in different currencies.
     currencies = [record["currency"] for record in salary_records if record["currency"]]
     currency = Counter(currencies).most_common(1)[0][0] if currencies else None
 
@@ -70,15 +90,20 @@ def analyze_salary(jobs: list[JobPosting]) -> SalaryAnalysis:
             record for record in salary_records if record["currency"] in (None, currency)
         ]
 
-    all_values = [value for record in salary_records for value in record["values"]]
     midpoints = [record["midpoint"] for record in salary_records]
+    all_values = [value for record in salary_records for value in record["values"]]
 
     return SalaryAnalysis(
         sample_size=len(jobs),
         records_with_salary=len(salary_records),
+        salary_disclosure_percentage=round(len(salary_records) / len(jobs) * 100, 1)
+        if jobs
+        else 0.0,
         minimum=min(all_values),
         maximum=max(all_values),
-        average=sum(midpoints) / len(midpoints),
-        median=median(midpoints),
+        average=round(sum(midpoints) / len(midpoints), 2),
+        median=round(median(midpoints), 2),
+        middle_50_minimum=round(_percentile(midpoints, 0.25), 2),
+        middle_50_maximum=round(_percentile(midpoints, 0.75), 2),
         currency=currency,
     )

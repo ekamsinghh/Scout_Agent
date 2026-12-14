@@ -41,3 +41,6 @@ class ScoutState(TypedDict, total=False):
 
     llm_status: str
     llm_error: str
+
+    questions_asked: list[str]
+    clarification_answers: dict[str, str]
