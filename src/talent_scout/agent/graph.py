@@ -2,6 +2,7 @@
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
+from talent_scout.config.settings import get_settings
 
 from talent_scout.agent.nodes import (
     initialize_node,
@@ -62,6 +63,7 @@ def build_graph(checkpointer=None):
         {
             "broaden": "broaden_search",
             "prepare": "prepare_batches",
+            "complete": END,
         },
     )
 
@@ -93,5 +95,15 @@ def build_graph(checkpointer=None):
         checkpointer=checkpointer or InMemorySaver()
     )
 
+def run_scout(input_state: dict, config: dict | None = None):
+    """
+    Run the Talent Market Scout workflow with configurable concurrency.
+    """
 
+    settings = get_settings()
+
+    run_config = dict(config or {})
+    run_config["max_concurrency"] = settings.max_batch_concurrency
+
+    return graph.invoke(input_state, config=run_config)
 graph = build_graph()

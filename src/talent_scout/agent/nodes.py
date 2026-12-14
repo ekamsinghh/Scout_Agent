@@ -209,6 +209,11 @@ def fetch_jobs_node(state: ScoutState) -> dict:
             "status": "failed",
         }
 def route_after_fetch(state: ScoutState) -> str:
+    """Route failed searches, retries, and successful searches."""
+
+    if state.get("status") == "failed":
+        return "complete"
+
     settings = get_settings()
     jobs = state.get("jobs", [])
     retry_count = state.get("retry_count", 0)
@@ -216,7 +221,6 @@ def route_after_fetch(state: ScoutState) -> str:
     if (
         len(jobs) < settings.min_job_results
         and retry_count < settings.max_search_retries
-        and state.get("status") != "failed"
     ):
         return "broaden"
 

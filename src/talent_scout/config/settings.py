@@ -23,7 +23,8 @@ class Settings(BaseSettings):
     
     min_job_results: int = 10
     max_search_retries: int = 2
-
+    max_batch_concurrency: int = 5
+    
     log_level: str = "INFO"
 
     adzuna_base_url: str = "https://api.adzuna.com/v1/api"
