@@ -69,23 +69,31 @@ def clarification_node(state: ScoutState) -> dict:
     }
 
 def fetch_jobs_node(state: ScoutState) -> dict:
-    """Fetch and normalize job postings using the Adzuna search tool."""
-
+    """Fetch jobs and accumulate unique postings across search attempts."""
     request = state.get("request")
 
     if request is None:
         return {
-            "jobs": [],
-            "errors": ["Job search request is missing."],
+            "jobs": state.get("jobs", []),
+            "errors": state.get("errors", []) + [
+                "Job search request is missing."
+            ],
             "status": "failed",
         }
 
     try:
         results = search_jobs.invoke(request.model_dump())
-        jobs = [JobPosting.model_validate(item) for item in results]
+
+        new_jobs = [
+            JobPosting.model_validate(item)
+            for item in results
+        ]
+
+        existing_jobs = state.get("jobs", [])
+        combined_jobs = deduplicate_jobs(existing_jobs, new_jobs)
 
         return {
-            "jobs": jobs,
+            "jobs": combined_jobs,
             "search_attempts": state.get("search_attempts", 0) + 1,
             "status": "jobs_fetched",
         }
@@ -94,11 +102,10 @@ def fetch_jobs_node(state: ScoutState) -> dict:
         logger.exception("Job retrieval failed")
 
         return {
-            "jobs": [],
+            "jobs": state.get("jobs", []),
             "errors": state.get("errors", []) + [str(exc)],
             "status": "failed",
         }
-
 def route_after_fetch(state: ScoutState) -> str:
     settings = get_settings()
     jobs = state.get("jobs", [])
@@ -112,6 +119,19 @@ def route_after_fetch(state: ScoutState) -> str:
         return "broaden"
 
     return "complete"
+
+def deduplicate_jobs(
+    existing_jobs: list[JobPosting],
+    new_jobs: list[JobPosting],
+) -> list[JobPosting]:
+    """Merge job postings while preserving unique job IDs."""
+    unique_jobs = {}
+
+    for job in existing_jobs + new_jobs:
+        if job.job_id not in unique_jobs:
+            unique_jobs[job.job_id] = job
+
+    return list(unique_jobs.values())
 
 def broaden_search_node(state: ScoutState) -> dict:
     """Relax search filters before retrying a low-result search."""
