@@ -17,7 +17,8 @@ class Settings(BaseSettings):
 
     adzuna_app_id: str = ""
     adzuna_app_key: str = ""
-
+    adzuna_country: str = "in"
+    
     log_level: str = "INFO"
 
     adzuna_base_url: str = "https://api.adzuna.com/v1/api"
