@@ -6,6 +6,7 @@ from talent_scout.analysis.batching import (
     create_job_batches,
     validate_batch_coverage,
 )
+from talent_scout.agent.report import generate_market_report
 from talent_scout.analysis.skills import extract_skills_from_jobs
 from talent_scout.analysis.market import analyze_market
 from talent_scout.agent.state import ScoutState
@@ -254,3 +255,50 @@ def broaden_search_node(state: ScoutState) -> dict:
         "retry_count": retry_count + 1,
         "status": "search_broadened",
     }
+
+
+def route_after_aggregation(state: ScoutState) -> str:
+    """Generate a report only when market analysis succeeds."""
+
+    if state.get("status") == "analysis_complete":
+        return "generate_report"
+
+    return "complete"
+
+
+def generate_report_node(state: ScoutState) -> dict:
+    """Generate and store the final market scout report."""
+
+    request = state.get("request")
+    analysis = state.get("market_analysis")
+    jobs = state.get("processed_jobs", state.get("jobs", []))
+
+    if request is None or analysis is None:
+        return {
+            "errors": state.get("errors", []) + [
+                "Cannot generate report: search request or market analysis is missing."
+            ],
+            "status": "report_failed",
+        }
+
+    try:
+        report = generate_market_report(
+            request=request,
+            jobs=jobs,
+            analysis=analysis,
+        )
+
+        return {
+            "report": report,
+            "status": "completed",
+        }
+
+    except Exception as exc:
+        logger.exception("Report generation failed")
+
+        return {
+            "errors": state.get("errors", []) + [
+                f"Report generation failed: {exc}"
+            ],
+            "status": "report_failed",
+        }

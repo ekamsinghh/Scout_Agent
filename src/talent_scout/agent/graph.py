@@ -11,7 +11,9 @@ from talent_scout.agent.nodes import (
     prepare_batches_node,
     analyze_batch_node,
     aggregate_batches_node,
+    generate_report_node,
     route_after_fetch,
+    route_after_aggregation,
 )
 from talent_scout.agent.state import ScoutState
 
@@ -47,6 +49,7 @@ def build_graph(checkpointer=None):
     builder.add_node("prepare_batches", prepare_batches_node)
     builder.add_node("analyze_batch", analyze_batch_node)
     builder.add_node("aggregate_batches", aggregate_batches_node)
+    builder.add_node("generate_report", generate_report_node)
 
     builder.add_edge(START, "initialize")
     builder.add_edge("initialize", "clarification")
@@ -71,10 +74,18 @@ def build_graph(checkpointer=None):
         },
     )
 
-    # LangGraph schedules the Send tasks in parallel.
     builder.add_edge("analyze_batch", "aggregate_batches")
 
-    builder.add_edge("aggregate_batches", END)
+    builder.add_conditional_edges(
+        "aggregate_batches",
+        route_after_aggregation,
+        {
+            "generate_report": "generate_report",
+            "complete": END,
+        },
+    )
+
+    builder.add_edge("generate_report", END)
 
     return builder.compile(
         checkpointer=checkpointer or InMemorySaver()

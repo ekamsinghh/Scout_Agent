@@ -47,7 +47,7 @@ def test_graph_invocation_with_complete_input(monkeypatch):
         config={"configurable": {"thread_id": "complete-input"}},
     )
 
-    assert result["status"] == "analysis_complete"
+    assert result["status"] == "completed"
     assert result["request"].role == "Python Developer"
     assert result["request"].location == "Bengaluru"
 
@@ -77,7 +77,7 @@ def test_clarification_interrupt_and_resume(monkeypatch):
         config=config,
     )
 
-    assert resumed["status"] == "analysis_complete"
+    assert resumed["status"] == "completed"
     assert resumed["request"].role == "Python Developer"
     assert resumed["request"].location == "Bengaluru"
 
