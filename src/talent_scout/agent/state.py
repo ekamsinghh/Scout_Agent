@@ -19,3 +19,5 @@ class ScoutState(TypedDict, total=False):
     errors: list[str]
     status: str
     clarification_question: str
+    retry_count: int
+    search_attempts: int

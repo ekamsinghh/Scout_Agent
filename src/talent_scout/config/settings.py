@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     adzuna_app_key: str = ""
     adzuna_country: str = "in"
     
+    min_job_results: int = 10
+    max_search_retries: int = 2
+
     log_level: str = "INFO"
 
     adzuna_base_url: str = "https://api.adzuna.com/v1/api"
