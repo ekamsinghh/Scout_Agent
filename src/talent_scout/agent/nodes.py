@@ -6,6 +6,13 @@ from talent_scout.analysis.batching import (
     create_job_batches,
     validate_batch_coverage,
 )
+from pathlib import Path
+
+from talent_scout.config.settings import get_settings
+from talent_scout.services.report_exporter import (
+    export_report_json,
+    export_report_markdown,
+)
 from talent_scout.agent.report import generate_market_report
 from talent_scout.analysis.skills import extract_skills_from_jobs
 from talent_scout.analysis.market import analyze_market
@@ -301,4 +308,44 @@ def generate_report_node(state: ScoutState) -> dict:
                 f"Report generation failed: {exc}"
             ],
             "status": "report_failed",
+        }
+def export_report_node(state: ScoutState) -> dict:
+    """Export the generated report to JSON and Markdown files."""
+
+    report = state.get("report")
+
+    if report is None:
+        return {
+            "export_status": "failed",
+            "errors": ["Cannot export report: report is missing."],
+        }
+
+    try:
+        settings = get_settings()
+        output_dir = Path(settings.report_output_dir)
+
+        json_path = export_report_json(
+            report,
+            output_dir / "market_scout_report.json",
+        )
+
+        markdown_path = export_report_markdown(
+            report,
+            output_dir / "market_scout_report.md",
+        )
+
+        return {
+            "report_json_path": str(json_path),
+            "report_markdown_path": str(markdown_path),
+            "export_status": "completed",
+            "status": "completed",
+        }
+
+    except Exception as exc:
+        logger.exception("Report export failed")
+
+        return {
+            "export_status": "failed",
+            "errors": [f"Report export failed: {exc}"],
+            "status": "export_failed",
         }

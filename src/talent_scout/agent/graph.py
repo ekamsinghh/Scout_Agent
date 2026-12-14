@@ -14,6 +14,7 @@ from talent_scout.agent.nodes import (
     generate_report_node,
     route_after_fetch,
     route_after_aggregation,
+    export_report_node,
 )
 from talent_scout.agent.state import ScoutState
 
@@ -45,7 +46,7 @@ def build_graph(checkpointer=None):
     builder.add_node("clarification", clarification_node)
     builder.add_node("fetch_jobs", fetch_jobs_node)
     builder.add_node("broaden_search", broaden_search_node)
-
+    builder.add_node("export_report", export_report_node)
     builder.add_node("prepare_batches", prepare_batches_node)
     builder.add_node("analyze_batch", analyze_batch_node)
     builder.add_node("aggregate_batches", aggregate_batches_node)
@@ -85,7 +86,8 @@ def build_graph(checkpointer=None):
         },
     )
 
-    builder.add_edge("generate_report", END)
+    builder.add_edge("generate_report", "export_report")
+    builder.add_edge("export_report", END)
 
     return builder.compile(
         checkpointer=checkpointer or InMemorySaver()

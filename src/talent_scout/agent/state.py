@@ -35,3 +35,7 @@ class ScoutState(TypedDict, total=False):
     processed_jobs: Annotated[list[JobPosting], operator.add]
     completed_batch_ids: Annotated[list[int], operator.add]
     batch_errors: Annotated[list[dict], operator.add]
+
+    report_json_path: str
+    report_markdown_path: str
+    export_status: str

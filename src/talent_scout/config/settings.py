@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     adzuna_app_id: str = ""
     adzuna_app_key: str = ""
     adzuna_country: str = "in"
+
+    report_output_dir: str = "reports"
     
     min_job_results: int = 10
     max_search_retries: int = 2
