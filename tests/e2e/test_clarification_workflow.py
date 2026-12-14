@@ -1,5 +1,3 @@
-
-
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -65,9 +63,7 @@ def test_clarification_resume_completes_workflow(
     )
 
     assert paused["__interrupt__"]
-    assert paused["__interrupt__"][0].value["missing_fields"] == [
-        "location"
-    ]
+    assert paused["__interrupt__"][0].value["missing_fields"] == ["location"]
 
     # Resume with the missing location.
     resumed = app.invoke(
@@ -91,9 +87,7 @@ def test_clarification_resume_completes_workflow(
     assert json_path.exists()
     assert markdown_path.exists()
 
-    json_data = json.loads(
-        json_path.read_text(encoding="utf-8")
-    )
+    json_data = json.loads(json_path.read_text(encoding="utf-8"))
 
     assert json_data["analysis"]["total_jobs"] == 10
     assert len(json_data["jobs"]) == 10

@@ -1,4 +1,3 @@
-
 from pydantic import BaseModel, Field
 
 
@@ -24,4 +23,9 @@ class MarketAnalysis(BaseModel):
     salary_analysis: SalaryAnalysis
     top_skills: list[SkillDemand] = Field(default_factory=list)
     demand_summary: str = ""
+    market_insights: list[str] = Field(default_factory=list)
+
+
+class MarketNarrative(BaseModel):
+    demand_summary: str
     market_insights: list[str] = Field(default_factory=list)

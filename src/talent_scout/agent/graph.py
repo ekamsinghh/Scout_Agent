@@ -1,23 +1,23 @@
-
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
-from talent_scout.config.settings import get_settings
 
 from talent_scout.agent.nodes import (
-    initialize_node,
-    clarification_node,
-    fetch_jobs_node,
-    broaden_search_node,
-    prepare_batches_node,
-    analyze_batch_node,
     aggregate_batches_node,
-    generate_report_node,
-    route_after_fetch,
-    route_after_aggregation,
+    analyze_batch_node,
+    broaden_search_node,
+    clarification_node,
+    enrich_market_analysis_node,
     export_report_node,
+    fetch_jobs_node,
+    generate_report_node,
+    initialize_node,
+    prepare_batches_node,
+    route_after_aggregation,
+    route_after_fetch,
 )
 from talent_scout.agent.state import ScoutState
+from talent_scout.config.settings import get_settings
 
 
 def dispatch_batch_workers(state: ScoutState):
@@ -52,6 +52,10 @@ def build_graph(checkpointer=None):
     builder.add_node("analyze_batch", analyze_batch_node)
     builder.add_node("aggregate_batches", aggregate_batches_node)
     builder.add_node("generate_report", generate_report_node)
+    builder.add_node(
+        "enrich_market_analysis",
+        enrich_market_analysis_node,
+    )
 
     builder.add_edge(START, "initialize")
     builder.add_edge("initialize", "clarification")
@@ -83,17 +87,16 @@ def build_graph(checkpointer=None):
         "aggregate_batches",
         route_after_aggregation,
         {
-            "generate_report": "generate_report",
+            "generate_report": "enrich_market_analysis",
             "complete": END,
         },
     )
-
+    builder.add_edge("enrich_market_analysis", "generate_report")
     builder.add_edge("generate_report", "export_report")
     builder.add_edge("export_report", END)
 
-    return builder.compile(
-        checkpointer=checkpointer or InMemorySaver()
-    )
+    return builder.compile(checkpointer=checkpointer or InMemorySaver())
+
 
 def run_scout(input_state: dict, config: dict | None = None):
     """
@@ -106,4 +109,6 @@ def run_scout(input_state: dict, config: dict | None = None):
     run_config["max_concurrency"] = settings.max_batch_concurrency
 
     return graph.invoke(input_state, config=run_config)
+
+
 graph = build_graph()

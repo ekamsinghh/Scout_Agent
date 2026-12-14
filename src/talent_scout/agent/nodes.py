@@ -1,26 +1,27 @@
-
+import json
 import logging
+from pathlib import Path
 
+from langchain_openai import ChatOpenAI
 from langgraph.types import interrupt
+
+from talent_scout.agent.report import generate_market_report
+from talent_scout.agent.state import ScoutState
 from talent_scout.analysis.batching import (
     create_job_batches,
     validate_batch_coverage,
 )
-from pathlib import Path
-
+from talent_scout.analysis.market import analyze_market
+from talent_scout.analysis.skills import extract_skills_from_jobs
 from talent_scout.config.settings import get_settings
+from talent_scout.schemas.analysis import MarketNarrative
+from talent_scout.schemas.job import JobPosting
+from talent_scout.schemas.search import JobSearchRequest
 from talent_scout.services.report_exporter import (
     export_report_json,
     export_report_markdown,
 )
-from talent_scout.agent.report import generate_market_report
-from talent_scout.analysis.skills import extract_skills_from_jobs
-from talent_scout.analysis.market import analyze_market
-from talent_scout.agent.state import ScoutState
-from talent_scout.schemas.job import JobPosting
-from talent_scout.schemas.search import JobSearchRequest
 from talent_scout.tools.job_search_tool import search_jobs
-from talent_scout.config.settings import get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -91,10 +92,7 @@ def aggregate_batches_node(state: ScoutState) -> dict:
     )
 
     if batch_errors or not batches_complete or not jobs_complete:
-        messages = [
-            f"Batch {item['batch_id']} failed: {item['error']}"
-            for item in batch_errors
-        ]
+        messages = [f"Batch {item['batch_id']} failed: {item['error']}" for item in batch_errors]
 
         if not batches_complete:
             messages.append("One or more batches were not completed exactly once.")
@@ -114,12 +112,88 @@ def aggregate_batches_node(state: ScoutState) -> dict:
         "status": "analysis_complete",
     }
 
+
+def enrich_market_analysis_node(state: ScoutState) -> dict:
+    """Use OpenAI to interpret the deterministic market statistics."""
+
+    settings = get_settings()
+    analysis = state.get("market_analysis")
+    request = state.get("request")
+
+    if analysis is None:
+        return {
+            "llm_status": "skipped",
+            "llm_error": "Market analysis is missing.",
+        }
+
+    api_key = getattr(settings, "openai_api_key", "")
+    model_name = getattr(settings, "openai_model", "gpt-4.1-mini")
+
+    if not api_key:
+        logger.warning("OpenAI API key not configured; skipping LLM enrichment.")
+        return {"llm_status": "skipped"}
+
+    try:
+        llm = ChatOpenAI(
+            model=model_name,
+            api_key=api_key,
+            temperature=0,
+        )
+
+        structured_llm = llm.with_structured_output(MarketNarrative)
+
+        context = {
+            "role": request.role if request else "Not specified",
+            "location": request.location if request else "Not specified",
+            "total_jobs": analysis.total_jobs,
+            "unique_companies": analysis.unique_companies,
+            "salary_analysis": analysis.salary_analysis.model_dump(),
+            "top_skills": [skill.model_dump() for skill in analysis.top_skills[:20]],
+        }
+
+        narrative = structured_llm.invoke(
+            [
+                (
+                    "system",
+                    (
+                        "You are a talent market research analyst. "
+                        "Interpret only the supplied statistics. Do not invent "
+                        "market facts, trends, salary figures, or causes. "
+                        "Clearly distinguish observations from recommendations. "
+                        "Return a concise demand summary and useful insights."
+                    ),
+                ),
+                ("human", json.dumps(context, ensure_ascii=False)),
+            ]
+        )
+
+        enriched_analysis = analysis.model_copy(
+            update={
+                "demand_summary": narrative.demand_summary,
+                "market_insights": narrative.market_insights,
+            }
+        )
+
+        return {
+            "market_analysis": enriched_analysis,
+            "llm_status": "completed",
+        }
+
+    except Exception as exc:
+        logger.exception("OpenAI market interpretation failed")
+        return {
+            "llm_status": "failed",
+            "llm_error": str(exc),
+        }
+
+
 def initialize_node(state: ScoutState) -> dict:
     return {
         "jobs": state.get("jobs", []),
         "errors": state.get("errors", []),
         "status": "initialized",
     }
+
 
 def clarification_node(state: ScoutState) -> dict:
     role = state.get("role")
@@ -170,6 +244,7 @@ def clarification_node(state: ScoutState) -> dict:
         "clarification_question": "",
     }
 
+
 def fetch_jobs_node(state: ScoutState) -> dict:
     """Fetch jobs and accumulate unique postings across search attempts."""
     request = state.get("request")
@@ -177,19 +252,14 @@ def fetch_jobs_node(state: ScoutState) -> dict:
     if request is None:
         return {
             "jobs": state.get("jobs", []),
-            "errors": state.get("errors", []) + [
-                "Job search request is missing."
-            ],
+            "errors": state.get("errors", []) + ["Job search request is missing."],
             "status": "failed",
         }
 
     try:
         results = search_jobs.invoke(request.model_dump())
 
-        new_jobs = [
-            JobPosting.model_validate(item)
-            for item in results
-        ]
+        new_jobs = [JobPosting.model_validate(item) for item in results]
 
         existing_jobs = state.get("jobs", [])
         combined_jobs = deduplicate_jobs(existing_jobs, new_jobs)
@@ -208,6 +278,8 @@ def fetch_jobs_node(state: ScoutState) -> dict:
             "errors": state.get("errors", []) + [str(exc)],
             "status": "failed",
         }
+
+
 def route_after_fetch(state: ScoutState) -> str:
     """Route failed searches, retries, and successful searches."""
 
@@ -218,13 +290,11 @@ def route_after_fetch(state: ScoutState) -> str:
     jobs = state.get("jobs", [])
     retry_count = state.get("retry_count", 0)
 
-    if (
-        len(jobs) < settings.min_job_results
-        and retry_count < settings.max_search_retries
-    ):
+    if len(jobs) < settings.min_job_results and retry_count < settings.max_search_retries:
         return "broaden"
 
     return "prepare"
+
 
 def deduplicate_jobs(
     existing_jobs: list[JobPosting],
@@ -239,6 +309,7 @@ def deduplicate_jobs(
 
     return list(unique_jobs.values())
 
+
 def broaden_search_node(state: ScoutState) -> dict:
     """Relax search filters before retrying a low-result search."""
     request = state.get("request")
@@ -249,9 +320,7 @@ def broaden_search_node(state: ScoutState) -> dict:
 
     if retry_count == 0:
         # Retry 1: remove the experience-level restriction.
-        updated_request = request.model_copy(
-            update={"experience_level": None}
-        )
+        updated_request = request.model_copy(update={"experience_level": None})
     elif retry_count == 1:
         # Retry 2: broaden the requested role with a general keyword.
         broader_role = f"{request.role} jobs"
@@ -286,9 +355,8 @@ def generate_report_node(state: ScoutState) -> dict:
 
     if request is None or analysis is None:
         return {
-            "errors": state.get("errors", []) + [
-                "Cannot generate report: search request or market analysis is missing."
-            ],
+            "errors": state.get("errors", [])
+            + ["Cannot generate report: search request or market analysis is missing."],
             "status": "report_failed",
         }
 
@@ -308,11 +376,11 @@ def generate_report_node(state: ScoutState) -> dict:
         logger.exception("Report generation failed")
 
         return {
-            "errors": state.get("errors", []) + [
-                f"Report generation failed: {exc}"
-            ],
+            "errors": state.get("errors", []) + [f"Report generation failed: {exc}"],
             "status": "report_failed",
         }
+
+
 def export_report_node(state: ScoutState) -> dict:
     """Export the generated report to JSON and Markdown files."""
 

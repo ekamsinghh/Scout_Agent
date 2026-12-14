@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -77,17 +76,13 @@ def test_complete_workflow_generates_json_and_markdown(
     assert markdown_path.exists()
 
     # Verify JSON content.
-    json_data = json.loads(
-        json_path.read_text(encoding="utf-8")
-    )
+    json_data = json.loads(json_path.read_text(encoding="utf-8"))
 
     assert json_data["analysis"]["total_jobs"] == 450
     assert len(json_data["jobs"]) == 450
 
     # Verify Markdown content.
-    markdown_content = markdown_path.read_text(
-        encoding="utf-8"
-    )
+    markdown_content = markdown_path.read_text(encoding="utf-8")
 
     assert "Python Developer" in markdown_content
     assert "Bengaluru" in markdown_content

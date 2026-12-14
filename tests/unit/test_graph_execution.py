@@ -1,4 +1,3 @@
-
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -17,11 +16,7 @@ def test_run_scout_uses_configured_concurrency(monkeypatch):
     )
 
     input_state = {"role": "Python Developer"}
-    config = {
-        "configurable": {
-            "thread_id": "test-thread"
-        }
-    }
+    config = {"configurable": {"thread_id": "test-thread"}}
 
     result = graph_module.run_scout(input_state, config)
 
@@ -30,9 +25,7 @@ def test_run_scout_uses_configured_concurrency(monkeypatch):
     mock_graph.invoke.assert_called_once_with(
         input_state,
         config={
-            "configurable": {
-                "thread_id": "test-thread"
-            },
+            "configurable": {"thread_id": "test-thread"},
             "max_concurrency": 3,
         },
     )

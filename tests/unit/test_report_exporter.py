@@ -1,4 +1,3 @@
-
 import json
 
 from talent_scout.schemas.analysis import MarketAnalysis

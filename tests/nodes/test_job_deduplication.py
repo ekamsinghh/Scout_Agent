@@ -1,4 +1,3 @@
-
 from talent_scout.agent.nodes import deduplicate_jobs
 from talent_scout.schemas.job import JobPosting
 

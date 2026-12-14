@@ -30,12 +30,8 @@ def test_export_report_node_success(monkeypatch, tmp_path):
 
     assert result["export_status"] == "completed"
     assert result["status"] == "completed"
-    assert result["report_json_path"].endswith(
-        "market_scout_report.json"
-    )
-    assert result["report_markdown_path"].endswith(
-        "market_scout_report.md"
-    )
+    assert result["report_json_path"].endswith("market_scout_report.json")
+    assert result["report_markdown_path"].endswith("market_scout_report.md")
 
 
 def test_export_report_node_missing_report():

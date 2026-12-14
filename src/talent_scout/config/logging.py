@@ -1,4 +1,3 @@
-
 import logging
 
 from talent_scout.config.settings import get_settings

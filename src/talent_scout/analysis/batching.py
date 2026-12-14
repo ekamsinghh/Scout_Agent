@@ -1,6 +1,4 @@
-
 from talent_scout.schemas.job import JobPosting
-
 
 DEFAULT_BATCH_SIZE = 200
 
@@ -14,10 +12,7 @@ def create_job_batches(
     if batch_size <= 0:
         raise ValueError("batch_size must be greater than zero")
 
-    return [
-        jobs[index:index + batch_size]
-        for index in range(0, len(jobs), batch_size)
-    ]
+    return [jobs[index : index + batch_size] for index in range(0, len(jobs), batch_size)]
 
 
 def validate_batch_coverage(
@@ -27,11 +22,7 @@ def validate_batch_coverage(
     """Ensure every original job appears exactly once across all batches."""
 
     original_ids = [job.job_id for job in original_jobs]
-    batched_ids = [
-        job.job_id
-        for batch in batches
-        for job in batch
-    ]
+    batched_ids = [job.job_id for batch in batches for job in batch]
 
     return (
         len(original_ids) == len(batched_ids)

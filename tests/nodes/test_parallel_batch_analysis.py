@@ -1,8 +1,7 @@
-
 from talent_scout.agent.nodes import (
-    prepare_batches_node,
-    analyze_batch_node,
     aggregate_batches_node,
+    analyze_batch_node,
+    prepare_batches_node,
 )
 from talent_scout.schemas.job import JobPosting
 
@@ -31,10 +30,12 @@ def test_prepare_batches_splits_large_job_list():
 def test_analyze_batch_processes_jobs():
     jobs = make_jobs(5)
 
-    result = analyze_batch_node({
-        "batch_id": 0,
-        "batch_jobs": jobs,
-    })
+    result = analyze_batch_node(
+        {
+            "batch_id": 0,
+            "batch_jobs": jobs,
+        }
+    )
 
     assert len(result["processed_jobs"]) == 5
     assert result["completed_batch_ids"] == [0]
@@ -44,10 +45,12 @@ def test_analyze_batch_processes_jobs():
 def test_aggregate_batches_validates_and_analyzes():
     jobs = make_jobs(5)
 
-    batch_result = analyze_batch_node({
-        "batch_id": 0,
-        "batch_jobs": jobs,
-    })
+    batch_result = analyze_batch_node(
+        {
+            "batch_id": 0,
+            "batch_jobs": jobs,
+        }
+    )
 
     state = {
         "jobs": jobs,
@@ -67,14 +70,16 @@ def test_aggregate_batches_validates_and_analyzes():
 def test_aggregate_batches_detects_missing_jobs():
     jobs = make_jobs(5)
 
-    result = aggregate_batches_node({
-        "jobs": jobs,
-        "batches": [jobs],
-        "processed_jobs": jobs[:3],
-        "completed_batch_ids": [0],
-        "batch_errors": [],
-        "errors": [],
-    })
+    result = aggregate_batches_node(
+        {
+            "jobs": jobs,
+            "batches": [jobs],
+            "processed_jobs": jobs[:3],
+            "completed_batch_ids": [0],
+            "batch_errors": [],
+            "errors": [],
+        }
+    )
 
     assert result["status"] == "analysis_failed"
 
@@ -82,16 +87,16 @@ def test_aggregate_batches_detects_missing_jobs():
 def test_aggregate_batches_detects_failed_batch():
     jobs = make_jobs(5)
 
-    result = aggregate_batches_node({
-        "jobs": jobs,
-        "batches": [jobs],
-        "processed_jobs": [],
-        "completed_batch_ids": [],
-        "batch_errors": [
-            {"batch_id": 0, "error": "Test failure"}
-        ],
-        "errors": [],
-    })
+    result = aggregate_batches_node(
+        {
+            "jobs": jobs,
+            "batches": [jobs],
+            "processed_jobs": [],
+            "completed_batch_ids": [],
+            "batch_errors": [{"batch_id": 0, "error": "Test failure"}],
+            "errors": [],
+        }
+    )
 
     assert result["status"] == "analysis_failed"
     assert any("Test failure" in error for error in result["errors"])

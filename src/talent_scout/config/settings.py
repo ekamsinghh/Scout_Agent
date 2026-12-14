@@ -1,7 +1,5 @@
-
 from functools import lru_cache
 
-from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,11 +18,11 @@ class Settings(BaseSettings):
     adzuna_country: str = "in"
 
     report_output_dir: str = "reports"
-    
+
     min_job_results: int = 10
     max_search_retries: int = 2
     max_batch_concurrency: int = 5
-    
+
     log_level: str = "INFO"
 
     adzuna_base_url: str = "https://api.adzuna.com/v1/api"

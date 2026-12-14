@@ -1,4 +1,3 @@
-
 import operator
 from typing import Annotated, TypedDict
 
@@ -39,3 +38,6 @@ class ScoutState(TypedDict, total=False):
     report_json_path: str
     report_markdown_path: str
     export_status: str
+
+    llm_status: str
+    llm_error: str

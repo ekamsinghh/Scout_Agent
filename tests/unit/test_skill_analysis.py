@@ -1,4 +1,3 @@
-
 from talent_scout.analysis.skills import (
     analyze_skill_demand,
     extract_skills,

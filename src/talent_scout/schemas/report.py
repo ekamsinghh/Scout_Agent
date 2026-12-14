@@ -1,4 +1,3 @@
-
 from pydantic import BaseModel, Field
 
 from talent_scout.schemas.analysis import MarketAnalysis

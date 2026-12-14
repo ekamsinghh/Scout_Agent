@@ -1,4 +1,3 @@
-
 from unittest.mock import Mock
 
 from talent_scout.agent import nodes
@@ -34,7 +33,4 @@ def test_job_search_failure_is_handled_gracefully(monkeypatch):
     assert result.get("report") is None
     assert result["errors"]
 
-    assert any(
-        "Simulated Adzuna API failure" in error
-        for error in result["errors"]
-    )
+    assert any("Simulated Adzuna API failure" in error for error in result["errors"])

@@ -1,11 +1,10 @@
-
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from talent_scout.analysis.market import analyze_market
 from talent_scout.schemas.analysis import MarketAnalysis
+from talent_scout.schemas.job import JobPosting
 from talent_scout.schemas.report import MarketScoutReport
 from talent_scout.schemas.search import JobSearchRequest
-from talent_scout.schemas.job import JobPosting
 
 
 def generate_market_report(
@@ -21,5 +20,5 @@ def generate_market_report(
         search_request=request,
         analysis=final_analysis,
         jobs=jobs,
-        generated_at=datetime.now(timezone.utc).isoformat(),
+        generated_at=datetime.now(UTC).isoformat(),
     )

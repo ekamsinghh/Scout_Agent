@@ -1,10 +1,9 @@
-
 from datetime import datetime
 
 from talent_scout.agent.report import generate_market_report
+from talent_scout.schemas.job import JobPosting
 from talent_scout.schemas.report import MarketScoutReport
 from talent_scout.schemas.search import JobSearchRequest
-from talent_scout.schemas.job import JobPosting
 
 
 def make_request():

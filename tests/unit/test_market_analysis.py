@@ -1,7 +1,6 @@
-
 from talent_scout.analysis.market import analyze_market
-from talent_scout.schemas.job import JobPosting
 from talent_scout.schemas.analysis import MarketAnalysis
+from talent_scout.schemas.job import JobPosting
 
 
 def make_job(
@@ -80,27 +79,32 @@ def test_integrates_skill_demand():
 
 
 def test_generates_demand_summary():
-    result = analyze_market([
-        make_job("1", description="Python developer"),
-        make_job("2", description="Python engineer"),
-    ])
+    result = analyze_market(
+        [
+            make_job("1", description="Python developer"),
+            make_job("2", description="Python engineer"),
+        ]
+    )
 
     assert "python" in result.demand_summary.lower()
     assert "2 of 2" in result.demand_summary
 
 
 def test_handles_unrecognized_skills():
-    result = analyze_market([
-        JobPosting(
-            job_id="1",
-            title="General Associate",
-            company="Acme",
-            description="A role requiring excellent communication",
-        ),
-    ])
+    result = analyze_market(
+        [
+            JobPosting(
+                job_id="1",
+                title="General Associate",
+                company="Acme",
+                description="A role requiring excellent communication",
+            ),
+        ]
+    )
 
     assert result.top_skills == []
     assert "No recognized skills" in result.demand_summary
+
 
 def test_respects_top_skills_limit():
     result = analyze_market(

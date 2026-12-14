@@ -1,4 +1,3 @@
-
 import httpx
 import pytest
 
@@ -39,9 +38,7 @@ def test_search_jobs_normalizes_response(monkeypatch, mock_response):
     http_client = httpx.Client(transport=httpx.MockTransport(handler))
     client = AdzunaClient(http_client=http_client)
 
-    jobs = client.search_jobs(
-        JobSearchRequest(role="Python Developer", location="Bengaluru")
-    )
+    jobs = client.search_jobs(JobSearchRequest(role="Python Developer", location="Bengaluru"))
 
     assert len(jobs) == 1
     assert jobs[0].job_id == "12345"
@@ -52,6 +49,7 @@ def test_search_jobs_normalizes_response(monkeypatch, mock_response):
     http_client.close()
     get_settings.cache_clear()
 
+
 def test_missing_credentials_raises_error(monkeypatch):
     monkeypatch.setenv("ADZUNA_APP_ID", "")
     monkeypatch.setenv("ADZUNA_APP_KEY", "")
@@ -61,6 +59,7 @@ def test_missing_credentials_raises_error(monkeypatch):
         AdzunaClient()
 
     get_settings.cache_clear()
+
 
 def test_api_failure_raises_error(monkeypatch):
     monkeypatch.setenv("ADZUNA_APP_ID", "test-id")
@@ -74,9 +73,7 @@ def test_api_failure_raises_error(monkeypatch):
     client = AdzunaClient(http_client=http_client)
 
     with pytest.raises(AdzunaAPIError, match="Adzuna request failed"):
-        client.search_jobs(
-            JobSearchRequest(role="Python Developer", location="Bengaluru")
-        )
+        client.search_jobs(JobSearchRequest(role="Python Developer", location="Bengaluru"))
 
     http_client.close()
     get_settings.cache_clear()

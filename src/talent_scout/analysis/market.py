@@ -1,4 +1,3 @@
-
 from talent_scout.analysis.salary import analyze_salary
 from talent_scout.analysis.skills import (
     analyze_skill_demand,
@@ -18,9 +17,7 @@ def analyze_market(
 
     # Count unique companies, ignoring missing names and casing differences.
     companies = {
-        job.company.strip().casefold()
-        for job in jobs
-        if job.company and job.company.strip()
+        job.company.strip().casefold() for job in jobs if job.company and job.company.strip()
     }
 
     # Extract skills before calculating their demand.
@@ -40,9 +37,7 @@ def analyze_market(
             f"({top_skill.percentage:.1f}%)."
         )
     else:
-        demand_summary = (
-            "No recognized skills were found in the available job postings."
-        )
+        demand_summary = "No recognized skills were found in the available job postings."
 
     market_insights = [
         f"The analysis covers {total_jobs} job postings.",
@@ -54,13 +49,9 @@ def analyze_market(
     ]
 
     if skill_demand:
-        market_insights.append(
-            f"{len(skill_demand)} distinct skills were identified."
-        )
+        market_insights.append(f"{len(skill_demand)} distinct skills were identified.")
     else:
-        market_insights.append(
-            "No recognized skills were identified in the postings."
-        )
+        market_insights.append("No recognized skills were identified in the postings.")
 
     return MarketAnalysis(
         total_jobs=total_jobs,

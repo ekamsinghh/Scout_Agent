@@ -1,7 +1,8 @@
+from unittest.mock import Mock
 
 from talent_scout.agent import nodes
 from talent_scout.schemas.search import JobSearchRequest
-from unittest.mock import Mock
+
 
 def test_fetch_jobs_success(monkeypatch):
     def fake_invoke(payload):

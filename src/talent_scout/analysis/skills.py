@@ -1,10 +1,8 @@
-
 import re
 from collections import Counter
 
 from talent_scout.schemas.analysis import SkillDemand
 from talent_scout.schemas.job import JobPosting
-
 
 # Canonical skill names and their common variations.
 SKILL_ALIASES = {
@@ -106,4 +104,4 @@ def analyze_skill_demand(
 
     results.sort(key=lambda item: (-item.count, item.skill))
 
-    return results[:max(0, top_n)]
+    return results[: max(0, top_n)]

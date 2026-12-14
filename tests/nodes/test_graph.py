@@ -1,10 +1,11 @@
+from unittest.mock import Mock
 
 from langgraph.types import Command
 
 from talent_scout.agent import nodes
 from talent_scout.agent.graph import build_graph
 from talent_scout.agent.nodes import initialize_node
-from unittest.mock import Mock
+
 
 def fake_jobs(payload):
     return [
@@ -21,6 +22,7 @@ def fake_jobs(payload):
         }
         for i in range(10)
     ]
+
 
 def test_initialize_node():
     result = initialize_node({"jobs": [], "errors": []})
@@ -68,9 +70,7 @@ def test_clarification_interrupt_and_resume(monkeypatch):
     )
 
     assert paused["__interrupt__"]
-    assert paused["__interrupt__"][0].value["missing_fields"] == [
-        "location"
-    ]
+    assert paused["__interrupt__"][0].value["missing_fields"] == ["location"]
 
     resumed = app.invoke(
         Command(resume={"location": "Bengaluru"}),

@@ -1,4 +1,3 @@
-
 from langchain.tools import tool
 
 from talent_scout.schemas.search import JobSearchRequest

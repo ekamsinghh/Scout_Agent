@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 from typing import Any
@@ -38,8 +37,7 @@ def _format_markdown_value(value: Any, indent: int = 0) -> list[str]:
                 lines.extend(_format_markdown_value(item, indent + 2))
             else:
                 lines.append(
-                    f"{prefix}- **{heading}:** "
-                    f"{item if item is not None else 'Not available'}"
+                    f"{prefix}- **{heading}:** {item if item is not None else 'Not available'}"
                 )
         return lines
 

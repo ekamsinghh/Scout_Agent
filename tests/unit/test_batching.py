@@ -1,4 +1,3 @@
-
 import pytest
 
 from talent_scout.analysis.batching import (
