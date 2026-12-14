@@ -1,9 +1,10 @@
 
 from langgraph.types import Command
 
+from talent_scout.agent import nodes
 from talent_scout.agent.graph import build_graph
 from talent_scout.agent.nodes import initialize_node
-
+from unittest.mock import Mock
 
 def test_initialize_node():
     result = initialize_node({"jobs": [], "errors": []})
@@ -13,7 +14,13 @@ def test_initialize_node():
     assert result["errors"] == []
 
 
-def test_graph_invocation_with_complete_input():
+def test_graph_invocation_with_complete_input(monkeypatch):
+    monkeypatch.setattr(
+        nodes,
+        "search_jobs",
+        Mock(invoke=lambda payload: []),
+    )
+
     app = build_graph()
 
     result = app.invoke(
@@ -24,12 +31,18 @@ def test_graph_invocation_with_complete_input():
         config={"configurable": {"thread_id": "complete-input"}},
     )
 
-    assert result["status"] == "ready"
+    assert result["status"] == "jobs_fetched"
     assert result["request"].role == "Python Developer"
     assert result["request"].location == "Bengaluru"
 
 
-def test_clarification_interrupt_and_resume():
+def test_clarification_interrupt_and_resume(monkeypatch):
+    monkeypatch.setattr(
+        nodes,
+        "search_jobs",
+        Mock(invoke=lambda payload: []),
+    )
+
     app = build_graph()
     config = {"configurable": {"thread_id": "clarification-test"}}
 
@@ -48,7 +61,7 @@ def test_clarification_interrupt_and_resume():
         config=config,
     )
 
-    assert resumed["status"] == "ready"
+    assert resumed["status"] == "jobs_fetched"
     assert resumed["request"].role == "Python Developer"
     assert resumed["request"].location == "Bengaluru"
 

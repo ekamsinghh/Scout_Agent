@@ -1,8 +1,14 @@
 
+import logging
+
 from langgraph.types import interrupt
 
 from talent_scout.agent.state import ScoutState
+from talent_scout.schemas.job import JobPosting
 from talent_scout.schemas.search import JobSearchRequest
+from talent_scout.tools.job_search_tool import search_jobs
+
+logger = logging.getLogger(__name__)
 
 
 def initialize_node(state: ScoutState) -> dict:
@@ -14,8 +20,6 @@ def initialize_node(state: ScoutState) -> dict:
 
 
 def clarification_node(state: ScoutState) -> dict:
-    """Ask for missing search details and resume with the user's answer."""
-
     role = state.get("role")
     location = state.get("location")
 
@@ -63,3 +67,34 @@ def clarification_node(state: ScoutState) -> dict:
         "status": "ready",
         "clarification_question": "",
     }
+
+
+def fetch_jobs_node(state: ScoutState) -> dict:
+    """Fetch and normalize job postings using the Adzuna search tool."""
+
+    request = state.get("request")
+
+    if request is None:
+        return {
+            "jobs": [],
+            "errors": ["Job search request is missing."],
+            "status": "failed",
+        }
+
+    try:
+        results = search_jobs.invoke(request.model_dump())
+        jobs = [JobPosting.model_validate(item) for item in results]
+
+        return {
+            "jobs": jobs,
+            "status": "jobs_fetched",
+        }
+
+    except Exception as exc:
+        logger.exception("Job retrieval failed")
+
+        return {
+            "jobs": [],
+            "errors": state.get("errors", []) + [str(exc)],
+            "status": "failed",
+        }
